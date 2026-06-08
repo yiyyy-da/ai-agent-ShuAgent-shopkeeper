@@ -15,7 +15,7 @@
 .pre-commit-cache/
 venv/
 env/
-.env
+.env.exmple
 __pycache__/
 *.py[cod]
 *$py.class

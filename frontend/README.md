@@ -20,7 +20,7 @@ pnpm dev
 如需修改后端地址：
 
 ```bash
-cp .env .env
+cp .env.exmple .env.exmple
 ```
 
 然后调整：
