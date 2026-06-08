@@ -1,0 +1,74 @@
+2026-05-27 15:45:48.411 | INFO     | request_id - 1 | app.services.meta_knowledge_service:build:272 - 保存表信息和字段信息到 Meta MySQL
+2026-05-27 15:46:59.744 | INFO     | request_id - 1 | app.services.meta_knowledge_service:build:275 - 为字段信息建立向量索引
+2026-05-27 15:47:00.569 | INFO     | request_id - 1 | app.services.meta_knowledge_service:build:278 - 为字段取值建立全文索引
+2026-05-27 15:47:00.605 | INFO     | request_id - 1 | app.services.meta_knowledge_service:build:284 - 保存指标信息到数据库成功
+2026-05-27 15:47:05.663 | INFO     | request_id - 1 | app.services.meta_knowledge_service:build:288 - 为指标信息建立向量索引成功
+2026-05-27 15:48:45.636 | INFO     | request_id - b8312d26-482e-4ff4-947c-0ced649482cd | app.agent.nodes.extract_keywords:extract_keywords:50 - 抽取关键词成功: ['销售总额', '华北地区', '统计华北地区的销售总额', '统计']
+2026-05-27 15:49:14.737 | INFO     | request_id - b8312d26-482e-4ff4-947c-0ced649482cd | app.agent.nodes.recall_metric:recall_metric:65 - 检索到指标信息：['GMV', 'AOV']
+2026-05-27 15:49:21.439 | INFO     | request_id - b8312d26-482e-4ff4-947c-0ced649482cd | app.agent.nodes.recall_value:recall_value:63 - 检索到字段取值：['dim_region.region_name.华北']
+2026-05-27 15:50:47.936 | INFO     | request_id - b8312d26-482e-4ff4-947c-0ced649482cd | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:143 - 合并后的表信息：['fact_order', 'dim_region']
+2026-05-27 15:50:47.936 | INFO     | request_id - b8312d26-482e-4ff4-947c-0ced649482cd | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:146 - 合并后的指标信息：['GMV', 'AOV']
+2026-05-27 15:51:04.252 | INFO     | request_id - b8312d26-482e-4ff4-947c-0ced649482cd | app.agent.nodes.filter_metric:filter_metric:54 - 过滤后的指标信息：['GMV']
+2026-05-27 15:51:10.884 | INFO     | request_id - b8312d26-482e-4ff4-947c-0ced649482cd | app.agent.nodes.filter_table:filter_table:60 - 过滤后的表信息：['fact_order', 'dim_region']
+2026-05-27 15:51:10.908 | INFO     | request_id - b8312d26-482e-4ff4-947c-0ced649482cd | app.agent.nodes.add_extra_context:add_extra_context:36 - 数据库信息：{'dialect': 'mysql', 'version': '8.0.46'}
+2026-05-27 15:51:10.908 | INFO     | request_id - b8312d26-482e-4ff4-947c-0ced649482cd | app.agent.nodes.add_extra_context:add_extra_context:37 - 日期信息：{'date': '2026-05-27', 'weekday': 'Wednesday', 'quarter': 'Q2'}
+2026-05-27 15:51:28.802 | INFO     | request_id - b8312d26-482e-4ff4-947c-0ced649482cd | app.agent.nodes.generate_sql:generate_sql:63 - 生成的SQL：SELECT SUM(t1.order_amount) AS 销售总额 FROM fact_order t1 JOIN dim_region t2 ON t1.region_id = t2.region_id WHERE t2.region_name = '华北'
+2026-05-27 15:51:28.811 | INFO     | request_id - b8312d26-482e-4ff4-947c-0ced649482cd | app.agent.nodes.validate_sql:validate_sql:34 - SQL语法正确
+2026-05-27 15:51:28.814 | INFO     | request_id - b8312d26-482e-4ff4-947c-0ced649482cd | app.agent.nodes.run_sql:run_sql:29 - SQL执行结果：[{'销售总额': 41099.5}]
+2026-05-27 16:00:36.448 | INFO     | request_id - ea2d7f2b-958f-48d0-96e6-3d541c009632 | app.agent.nodes.extract_keywords:extract_keywords:50 - 抽取关键词成功: ['统计', '排序', '第一季度', 'GMV', '统计 2025 年第一季度各大区的 GMV，并按 GMV 从高到低排序', '大区']
+2026-05-27 16:01:07.140 | INFO     | request_id - ea2d7f2b-958f-48d0-96e6-3d541c009632 | app.agent.nodes.recall_metric:recall_metric:65 - 检索到指标信息：['GMV', 'AOV']
+2026-05-27 16:01:24.935 | INFO     | request_id - ea2d7f2b-958f-48d0-96e6-3d541c009632 | app.agent.nodes.recall_value:recall_value:63 - 检索到字段取值：[]
+2026-05-27 16:02:05.000 | INFO     | request_id - ea2d7f2b-958f-48d0-96e6-3d541c009632 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:143 - 合并后的表信息：['fact_order', 'dim_product', 'dim_date', 'dim_region']
+2026-05-27 16:02:05.001 | INFO     | request_id - ea2d7f2b-958f-48d0-96e6-3d541c009632 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:146 - 合并后的指标信息：['GMV', 'AOV']
+2026-05-27 16:02:23.077 | INFO     | request_id - ea2d7f2b-958f-48d0-96e6-3d541c009632 | app.agent.nodes.filter_metric:filter_metric:54 - 过滤后的指标信息：['GMV']
+2026-05-27 16:02:49.782 | INFO     | request_id - ea2d7f2b-958f-48d0-96e6-3d541c009632 | app.agent.nodes.filter_table:filter_table:60 - 过滤后的表信息：['fact_order', 'dim_date', 'dim_region']
+2026-05-27 16:02:49.814 | INFO     | request_id - ea2d7f2b-958f-48d0-96e6-3d541c009632 | app.agent.nodes.add_extra_context:add_extra_context:36 - 数据库信息：{'dialect': 'mysql', 'version': '8.0.46'}
+2026-05-27 16:02:49.814 | INFO     | request_id - ea2d7f2b-958f-48d0-96e6-3d541c009632 | app.agent.nodes.add_extra_context:add_extra_context:37 - 日期信息：{'date': '2026-05-27', 'weekday': 'Wednesday', 'quarter': 'Q2'}
+2026-05-27 16:03:50.313 | INFO     | request_id - ea2d7f2b-958f-48d0-96e6-3d541c009632 | app.agent.nodes.generate_sql:generate_sql:63 - 生成的SQL：SELECT dim_region.region_name AS 大区, SUM(fact_order.order_amount) AS GMV FROM fact_order JOIN dim_region ON fact_order.region_id = dim_region.region_id JOIN dim_date ON fact_order.date_id = dim_date.date_id WHERE dim_date.quarter = 'Q1' AND dim_date.date_id BETWEEN 20250101 AND 20250331 GROUP BY dim_region.region_name ORDER BY GMV DESC;
+2026-05-27 16:03:50.399 | INFO     | request_id - ea2d7f2b-958f-48d0-96e6-3d541c009632 | app.agent.nodes.validate_sql:validate_sql:34 - SQL语法正确
+2026-05-27 16:03:50.412 | INFO     | request_id - ea2d7f2b-958f-48d0-96e6-3d541c009632 | app.agent.nodes.run_sql:run_sql:29 - SQL执行结果：[{'大区': '华东', 'GMV': 107373.0}, {'大区': '华南', 'GMV': 70202.0}, {'大区': '华北', 'GMV': 41099.5}, {'大区': '西南', 'GMV': 31528.0}, {'大区': '华中', 'GMV': 28957.0}]
+2026-05-27 16:04:49.633 | INFO     | request_id - c451ca0d-c6c4-47af-a6c7-a0b62123b0e6 | app.agent.nodes.extract_keywords:extract_keywords:50 - 抽取关键词成功: ['统计', '排序', '第一季度', 'GMV', '统计 2025 年第一季度各大区的 GMV，并按 GMV 从高到低排序', '大区']
+2026-05-27 16:05:12.415 | INFO     | request_id - c451ca0d-c6c4-47af-a6c7-a0b62123b0e6 | app.agent.nodes.recall_metric:recall_metric:65 - 检索到指标信息：['GMV', 'AOV']
+2026-05-27 16:05:59.600 | INFO     | request_id - c451ca0d-c6c4-47af-a6c7-a0b62123b0e6 | app.agent.nodes.recall_value:recall_value:63 - 检索到字段取值：[]
+2026-06-07 22:20:59.703 | INFO     | request_id - 6ecd275c-e395-4866-affe-572b9be8c7d3 | app.agent.nodes.extract_keywords:extract_keywords:50 - 抽取关键词成功: ['统计 2025 年 3 月各商品品类的销量和销售额', '商品', '销售额', '统计', '品类', '销量']
+2026-06-07 22:21:00.558 | ERROR    | request_id - 6ecd275c-e395-4866-affe-572b9be8c7d3 | app.agent.nodes.recall_metric:recall_metric:69 - 召回指标信息 failed: Error code: 403 - {'error': {'message': 'The free tier of the model has been exhausted. If you wish to continue access the model on a paid basis, please disable the "use free tier only" mode in the management console.', 'type': 'AllocationQuota.FreeTierOnly', 'param': None, 'code': 'AllocationQuota.FreeTierOnly'}, 'id': 'chatcmpl-72cd2373-7cd0-9d0d-8b6b-f221bde7cd1a', 'request_id': '72cd2373-7cd0-9d0d-8b6b-f221bde7cd1a'}
+2026-06-07 22:24:49.135 | INFO     | request_id - 110fb7d5-e5aa-4bc2-a637-22e958dadd61 | app.agent.nodes.extract_keywords:extract_keywords:50 - 抽取关键词成功: ['华东地区', '查询华东地区 2025 年第一季度销售额最高的前 5 个商品', '最高', '商品', '查询', '第一季度', '销售额']
+2026-06-07 22:24:49.477 | ERROR    | request_id - 110fb7d5-e5aa-4bc2-a637-22e958dadd61 | app.agent.nodes.recall_value:recall_value:67 - 召回字段取值 failed: Error code: 403 - {'error': {'message': 'The free tier of the model has been exhausted. If you wish to continue access the model on a paid basis, please disable the "use free tier only" mode in the management console.', 'type': 'AllocationQuota.FreeTierOnly', 'param': None, 'code': 'AllocationQuota.FreeTierOnly'}, 'id': 'chatcmpl-93064783-3a59-948f-ab90-730ca19af02c', 'request_id': '93064783-3a59-948f-ab90-730ca19af02c'}
+2026-06-07 22:29:31.913 | INFO     | request_id - f6ab365a-6c48-4cc8-8fe5-acb56baf190c | app.agent.nodes.extract_keywords:extract_keywords:50 - 抽取关键词成功: ['销售额', '品类', '统计', '统计 2025 年 3 月各商品品类的销量和销售额', '销量', '商品']
+2026-06-07 22:29:32.317 | ERROR    | request_id - f6ab365a-6c48-4cc8-8fe5-acb56baf190c | app.agent.nodes.recall_metric:recall_metric:69 - 召回指标信息 failed: Error code: 403 - {'error': {'message': 'The free tier of the model has been exhausted. If you wish to continue access the model on a paid basis, please disable the "use free tier only" mode in the management console.', 'type': 'AllocationQuota.FreeTierOnly', 'param': None, 'code': 'AllocationQuota.FreeTierOnly'}, 'id': 'chatcmpl-26cd79bf-ba3a-9cca-afac-238003eb501a', 'request_id': '26cd79bf-ba3a-9cca-afac-238003eb501a'}
+2026-06-07 22:39:35.755 | INFO     | request_id - da48c569-7ef6-4725-9d38-acdc9bceb3e5 | app.agent.nodes.extract_keywords:extract_keywords:50 - 抽取关键词成功: ['统计 2025 年第一季度各大区的 GMV，并按 GMV 从高到低排序', '大区', '第一季度', '统计', '排序', 'GMV']
+2026-06-07 22:39:57.865 | INFO     | request_id - da48c569-7ef6-4725-9d38-acdc9bceb3e5 | app.agent.nodes.recall_metric:recall_metric:65 - 检索到指标信息：['GMV', 'AOV']
+2026-06-07 22:40:13.787 | INFO     | request_id - da48c569-7ef6-4725-9d38-acdc9bceb3e5 | app.agent.nodes.recall_value:recall_value:63 - 检索到字段取值：[]
+2026-06-07 22:40:13.987 | INFO     | request_id - da48c569-7ef6-4725-9d38-acdc9bceb3e5 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:143 - 合并后的表信息：['fact_order', 'dim_date', 'dim_region', 'dim_product']
+2026-06-07 22:40:13.988 | INFO     | request_id - da48c569-7ef6-4725-9d38-acdc9bceb3e5 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:146 - 合并后的指标信息：['GMV', 'AOV']
+2026-06-07 22:40:34.777 | INFO     | request_id - da48c569-7ef6-4725-9d38-acdc9bceb3e5 | app.agent.nodes.filter_table:filter_table:60 - 过滤后的表信息：['fact_order', 'dim_date', 'dim_region']
+2026-06-07 22:40:43.216 | INFO     | request_id - da48c569-7ef6-4725-9d38-acdc9bceb3e5 | app.agent.nodes.filter_metric:filter_metric:54 - 过滤后的指标信息：['GMV']
+2026-06-07 22:40:43.233 | INFO     | request_id - da48c569-7ef6-4725-9d38-acdc9bceb3e5 | app.agent.nodes.add_extra_context:add_extra_context:36 - 数据库信息：{'dialect': 'mysql', 'version': '8.0.46'}
+2026-06-07 22:40:43.233 | INFO     | request_id - da48c569-7ef6-4725-9d38-acdc9bceb3e5 | app.agent.nodes.add_extra_context:add_extra_context:37 - 日期信息：{'date': '2026-06-07', 'weekday': 'Sunday', 'quarter': 'Q2'}
+2026-06-07 22:43:13.942 | INFO     | request_id - da48c569-7ef6-4725-9d38-acdc9bceb3e5 | app.agent.nodes.generate_sql:generate_sql:63 - 生成的SQL：SELECT
+  dim_region.region_name AS 大区,
+  SUM(fact_order.order_amount) AS GMV
+FROM fact_order
+JOIN dim_date
+  ON fact_order.date_id = dim_date.date_id
+JOIN dim_region
+  ON fact_order.region_id = dim_region.region_id
+WHERE dim_date.date_id >= 20250101
+  AND dim_date.date_id <= 20250331
+  AND dim_date.quarter = 'Q1'
+GROUP BY dim_region.region_name
+ORDER BY GMV DESC
+2026-06-07 22:43:13.952 | INFO     | request_id - da48c569-7ef6-4725-9d38-acdc9bceb3e5 | app.agent.nodes.validate_sql:validate_sql:34 - SQL语法正确
+2026-06-07 22:43:13.956 | INFO     | request_id - da48c569-7ef6-4725-9d38-acdc9bceb3e5 | app.agent.nodes.run_sql:run_sql:29 - SQL执行结果：[{'大区': '华东', 'GMV': 107373.0}, {'大区': '华南', 'GMV': 70202.0}, {'大区': '华北', 'GMV': 41099.5}, {'大区': '西南', 'GMV': 31528.0}, {'大区': '华中', 'GMV': 28957.0}]
+2026-06-07 22:46:05.797 | INFO     | request_id - f0e1dd09-6361-4e6b-b856-d19ae5148ddf | app.agent.nodes.extract_keywords:extract_keywords:50 - 抽取关键词成功: ['你会干什么', '干什么']
+2026-06-07 22:46:10.037 | INFO     | request_id - f0e1dd09-6361-4e6b-b856-d19ae5148ddf | app.agent.nodes.recall_metric:recall_metric:65 - 检索到指标信息：[]
+2026-06-07 22:46:10.436 | INFO     | request_id - f0e1dd09-6361-4e6b-b856-d19ae5148ddf | app.agent.nodes.recall_value:recall_value:63 - 检索到字段取值：[]
+2026-06-07 22:46:30.675 | INFO     | request_id - f0e1dd09-6361-4e6b-b856-d19ae5148ddf | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:143 - 合并后的表信息：[]
+2026-06-07 22:46:30.675 | INFO     | request_id - f0e1dd09-6361-4e6b-b856-d19ae5148ddf | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:146 - 合并后的指标信息：[]
+2026-06-07 22:46:32.467 | INFO     | request_id - f0e1dd09-6361-4e6b-b856-d19ae5148ddf | app.agent.nodes.filter_metric:filter_metric:54 - 过滤后的指标信息：[]
+2026-06-07 22:46:33.336 | INFO     | request_id - f0e1dd09-6361-4e6b-b856-d19ae5148ddf | app.agent.nodes.filter_table:filter_table:60 - 过滤后的表信息：[]
+2026-06-07 22:46:33.341 | INFO     | request_id - f0e1dd09-6361-4e6b-b856-d19ae5148ddf | app.agent.nodes.add_extra_context:add_extra_context:36 - 数据库信息：{'dialect': 'mysql', 'version': '8.0.46'}
+2026-06-07 22:46:33.342 | INFO     | request_id - f0e1dd09-6361-4e6b-b856-d19ae5148ddf | app.agent.nodes.add_extra_context:add_extra_context:37 - 日期信息：{'date': '2026-06-07', 'weekday': 'Sunday', 'quarter': 'Q2'}
+2026-06-07 22:46:46.512 | INFO     | request_id - f0e1dd09-6361-4e6b-b856-d19ae5148ddf | app.agent.nodes.generate_sql:generate_sql:63 - 生成的SQL：SELECT '我是一个资深的数据库专家和数据分析师，能够将自然语言查询转换为语法正确、性能优化的SQL语句。' AS 我的功能;
+2026-06-07 22:46:46.517 | INFO     | request_id - f0e1dd09-6361-4e6b-b856-d19ae5148ddf | app.agent.nodes.validate_sql:validate_sql:34 - SQL语法正确
+2026-06-07 22:46:46.520 | INFO     | request_id - f0e1dd09-6361-4e6b-b856-d19ae5148ddf | app.agent.nodes.run_sql:run_sql:29 - SQL执行结果：[{'我的功能': '我是一个资深的数据库专家和数据分析师，能够将自然语言查询转换为语法正确、性能优化的SQL语句。'}]
